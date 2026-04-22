@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Kanha Pulses Contact</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:0;
+background: linear-gradient(120deg,#7d2e2e,#5f5f5f);
+color:white;
+}
+
+/* MAIN CONTAINER */
+
+.container{
+width:85%;
+margin:auto;
+padding:60px 0;
+}
+
+/* TOP CARDS */
+
+.cards{
+display:flex;
+justify-content:center;
+gap:25px;
+margin-bottom:70px;
+flex-wrap:wrap;
+}
+
+.card{
+background:#f2f2f2;
+color:#000;
+padding:30px 20px;
+border-radius:12px;
+width:230px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+.card i{
+font-size:30px;
+margin-bottom:12px;
+}
+
+/* clickable cards */
+
+.card-link{
+text-decoration:none;
+color:inherit;
+}
+
+/* CONTACT SECTION */
+
+.contact{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:80px;
+flex-wrap:wrap;
+}
+
+/* FORM */
+
+.form{
+width:450px;
+}
+
+.form h2{
+margin-bottom:20px;
+}
+
+.form input,
+.form textarea{
+width:100%;
+padding:12px;
+margin-bottom:18px;
+border:none;
+border-bottom:2px solid white;
+background:transparent;
+color:white;
+font-size:15px;
+}
+
+.form textarea{
+resize:none;
+}
+
+input::placeholder,
+textarea::placeholder{
+color:white;
+}
+
+/* BUTTON */
+
+button{
+margin-top:10px;
+padding:14px 45px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff416c;
+font-weight:bold;
+letter-spacing:1px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ffe4ef;
+}
+
+/* RIGHT INFO */
+
+.info{
+width:420px;
+}
+
+.info h2{
+margin-bottom:15px;
+}
+
+.info p{
+line-height:1.6;
+margin-bottom:20px;
+}
+
+/* SOCIAL ICONS */
+
+.social i{
+font-size:22px;
+margin-right:15px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.social i:hover{
+transform:scale(1.2);
+}
+
+.fa-youtube{
+color:white;
+}
+
+.fa-instagram{
+color:white;
+}
+</style>
+
+</head>
+
+<body>
+    <button class="back-btn" onclick="goBack()">←</button>
+
+<div class="container">
+
+<!-- CONTACT CARDS -->
+
+<div class="cards">
+<a href="tel:9310165745" class="card-link">
+<div class="card">
+<i class="fa-solid fa-phone" style="color:#1f5d1f;"></i>
+<h4>Phone</h4>
+<p>+91 9310165745</p>
+</div>
+</a>
+
+
+<div class="card">
+<i class="fa-solid fa-location-dot" style="color:#2e7d32;"></i>
+<h4>Office Address</h4>
+<p>
+Office : A-2/B, UG floor,<br>
+Swarn Singh Road,<br>
+Adarsh Nagar, Delhi-110033
+</p>
+</div>
+
+
+
+<a href="mailto:shashwatprojects1@gmail.com" class="card-link">
+    <div class="card">
+        <i class="fa-solid fa-envelope" style="color:black;"></i>
+        <h4>Email</h4>
+        <p>kanhapulses@gmail.com</p>
+    </div>
+</a>
+
+<!-- <a href="https://instagram.com/kanhapulses" target="_blank" class="card-link">
+<div class="card">
+<i class="fa-brands fa-instagram" style="color:#E1306C;"></i>
+<h4>Instagram</h4>
+<p>@kanhapulses</p>
+</div>
+</a>
+
+<a href="https://youtube.com/@kanhapulses" target="_blank" class="card-link">
+<div class="card">
+<i class="fa-brands fa-youtube" style="color:#FF0000;"></i>
+<h4>YouTube</h4>
+<p>Kanha Pulses</p>
+</div>
+</a> -->
+
+
+</div>
+
+<!-- CONTACT SECTION -->
+
+<div class="contact">
+
+<!-- FORM -->
+
+<div class="form">
+
+<h2>Send Message</h2>
+
+<form action="https://formsubmit.co/shashwatprojects1@gmail.com" method="POST">
+
+<input type="text" name="name" placeholder="Your Name" required>
+
+<input type="email" name="email" placeholder="Your Email" required>
+
+<textarea name="message" rows="4" placeholder="Message" required></textarea>
+
+<input type="hidden" name="_captcha" value="false">
+
+<button type="submit">SUBMIT</button>
+
+</form>
+
+</div>
+
+<!-- INFO SECTION -->
+
+<div class="info">
+
+<h2>Get in Touch</h2>
+
+<p>
+Contact Kanha Pulses for quality pulses and farm products.
+We supply fresh cultural products with reliability and trust.
+</p>
+
+<div class="social">
+
+<i class="fa-brands fa-facebook"></i>
+
+<a href="https://instagram.com/kanhapulses" target="_blank">
+<i class="fa-brands fa-instagram"></i>
+</a>
+
+<a href="https://youtube.com/@kanhapulses" target="_blank" color="#FF0000">
+<i class="fa-brands fa-youtube"></i>
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+function goBack(){
+    if(document.referrer !== ""){
+        window.history.back();
+    } else {
+        window.location.href = "index.html";
+    }
+}
+</script>
+
+</body>
+</html>

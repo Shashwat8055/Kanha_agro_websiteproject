@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.checkout-container{
+    max-width:900px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.checkout-title{
+    text-align:center;
+    color:#5d1f1f;
+    margin-bottom:25px;
+}
+
+.checkout-items{
+    border-bottom:1px solid #ddd;
+    padding-bottom:15px;
+    margin-bottom:20px;
+}
+
+.checkout-item{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+.total{
+    text-align:right;
+    font-weight:bold;
+    color:#5d1f1f;
+}
+
+.section-title{
+    margin:20px 0 10px;
+    color:#5d1f1f;
+}
+
+.input-group{
+    display:flex;
+    gap:15px;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    margin-top:10px;
+}
+
+.place-btn{
+    width:100%;
+    padding:14px;
+    background:#1f5d1f;
+    color:white;
+    border:none;
+    border-radius:10px;
+    margin-top:20px;
+    cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+    <button class="back-btn" onclick="goBack()">←</button>
+
+<div class="checkout-container">
+
+<h2 class="checkout-title">Checkout 🧾</h2>
+
+<div id="checkout-items" class="checkout-items"></div>
+
+<div class="total">Total: ₹<span id="total"></span></div>
+
+<h3 class="section-title">Contact Details</h3>
+
+<div class="input-group">
+<input type="text" id="name" placeholder="Full Name">
+<input type="text" id="phone" placeholder="Phone Number">
+</div>
+
+<textarea id="address" placeholder="Full Address"></textarea>
+
+<h3 class="section-title">Payment Method</h3>
+
+<select id="payment" onchange="handlePaymentChange()">
+<option value="">Select Payment</option>
+<option value="cod">Cash on Delivery</option>
+<option value="upi">UPI</option>
+<option value="card">Card</option>
+</select>
+
+<div id="payment-details"></div>
+
+<button class="place-btn" onclick="placeOrder()">Place Order</button>
+
+</div>
+
+<script>
+    function goBack(){
+    if(document.referrer !== ""){
+        window.history.back();
+    } else {
+        window.location.href = "home.html";
+    }
+}
+
+let cart = JSON.parse(localStorage.getItem("checkoutCart")) || [];
+
+function loadCheckout(){
+    let div = document.getElementById("checkout-items");
+    let total = 0;
+
+    cart.forEach(item=>{
+        total += item.price * item.qty;
+
+        div.innerHTML += `
+        <div class="checkout-item">
+            <span>${item.name} × ${item.qty}</span>
+            <span>₹${item.price * item.qty}</span>
+        </div>`;
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function handlePaymentChange(){
+    let method = document.getElementById("payment").value;
+    let div = document.getElementById("payment-details");
+
+    div.innerHTML = "";
+
+    if(method === "upi"){
+        div.innerHTML = `
+            <h4>Select Bank</h4>
+            <select id="bank">
+                <option>SBI</option>
+                <option>HDFC</option>
+                <option>ICICI</option>
+                <option>Axis</option>
+            </select>
+
+            <h4>Scan QR</h4>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=kanha@upi&pn=KanhaAgro"
+            />
+        `;
+    }
+
+    else if(method === "card"){
+        div.innerHTML = `
+            <h4>Card Details</h4>
+            <select id="card-type">
+                <option>Debit Card</option>
+                <option>Credit Card</option>
+            </select>
+
+            <input type="text" id="card-name" placeholder="Card Holder Name">
+            <input type="text" id="card-number" placeholder="Card Number">
+            <input type="text" id="expiry" placeholder="MM/YY">
+            <input type="text" id="cvv" placeholder="CVV">
+        `;
+    }
+}
+
+function placeOrder(){
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let address = document.getElementById("address").value;
+    let payment = document.getElementById("payment").value;
+
+    if(!name || !phone || !address || !payment){
+        alert("Fill all details!");
+        return;
+    }
+
+    let paymentDetails = {};
+
+    if(payment === "upi"){
+        paymentDetails.bank = document.getElementById("bank").value;
+    }
+
+    if(payment === "card"){
+        paymentDetails.type = document.getElementById("card-type").value;
+        paymentDetails.name = document.getElementById("card-name").value;
+        paymentDetails.number = document.getElementById("card-number").value;
+
+        if(!paymentDetails.name || !paymentDetails.number){
+            alert("Fill card details!");
+            return;
+        }
+    }
+
+    let order = {
+        cart,
+        name,
+        phone,
+        address,
+        payment,
+        paymentDetails
+    };
+
+    localStorage.setItem("order", JSON.stringify(order));
+
+    localStorage.removeItem("cart");
+    localStorage.removeItem("checkoutCart");
+
+    alert("Order placed successfully 🎉");
+
+    window.location.href = "invoice.html";
+}
+
+loadCheckout();
+
+</script>
+
+</body>
+</html>

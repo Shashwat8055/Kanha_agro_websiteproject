@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Account | Kanha Agro Pulses</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-container">
+        <h2>Create Account 🌱</h2>
+        <p>Join Kanha Agro Pulses today</p>
+
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email Address">
+        <input type="password" placeholder="Password">
+
+        <button class="btn-green" onclick="signup()">Create Account</button>
+
+        <p class="auth-link">
+            Already have an account? <a href="login.html">Login</a>
+        </p>
+    </div>
+
+<script>
+function signup(){
+    const name = document.querySelector('input[placeholder="Full Name"]').value.trim();
+    const email = document.querySelector('input[placeholder="Email Address"]').value.trim().toLowerCase();
+    const password = document.querySelector('input[placeholder="Password"]').value.trim();
+
+    if(!name || !email || !password){
+        alert("Please fill all fields!");
+        return;
+    }
+
+    const existingUser = JSON.parse(localStorage.getItem("user"));
+
+    if(existingUser && existingUser.email === email){
+        alert("Account already exists! Please login.");
+        return;
+    }
+
+    const user = { name, email, password };
+    localStorage.setItem("user", JSON.stringify(user));
+
+    localStorage.setItem("userLoggedIn", "true");
+
+    alert("Signup successful! 🎉");
+    window.location.href = "home.html";
+}
+</script>
+
+</body>
+</html>

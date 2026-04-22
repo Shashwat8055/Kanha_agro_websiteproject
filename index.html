@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kanha Agro Pulses</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">Kanha Agro</div>
+    <nav>
+        <a href="login.html">Home</a>
+        <a href="#about">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Har Din , Har Pal  <br> KANHA PULSES 🌾</h1>
+        <div class="buttons">
+            <a href="login.html"><button class="btn-green" onclick="handleShopNow()">Shop Now</button></a>
+            <a href="#about"><button class="btn-outline">Learn More</button></a>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <div class="feature-card">
+        <h3>🚜 Farm Fresh</h3>
+        <p>Direct from fields</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>🌾 Premium Pulses</h3>
+        <p>High quality grains</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>🌱 Organic Process</h3>
+        <p>No chemicals used</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>📦 Safe Packaging</h3>
+        <p>Hygienic packing</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>🚚 Fast Delivery</h3>
+        <p>Across India</p>
+    </div>
+</section>
+<section id="about" class="about">
+    <div class="about-container">
+        <!-- LEFT IMAGE -->
+        <div class="about-img">
+            <div class="about-img-sticky">
+                <img src="images/about-left.jpg" alt="Founder">
+                <div class="img-caption">
+                    <h4>Lt. Shri Ram Kumar Bansal</h4>                    
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- CENTER TEXT -->
+        <div class="about-text">
+            <h2>About Kanha Agro Pulses</h2>
+            
+            <p>
+        Millions of Indians have grown up eating Kanha Pulses over the years, and today Kanha Pulses has become synonymous with India’s favourite pulses. With the love and trust of our customers, we have witnessed a meteoric rise in the food sector, firmly establishing ourselves as one of the industry’s leading players. Our premium pulses are produced in world-class factories based in India, following the highest safety and quality standards. Despite strong competition from established brands, our focus on quality, strong brand building, and wide distribution network has enabled us to expand our product range and facilities while building a dedicated team of professionals who share our vision and values.
+<Br><Br>At Kanha Pulses, every product is crafted with passion, tradition, and modern technology to ensure consistent quality throughout the year. We source the finest raw materials from trusted mills and use advanced processing techniques to maintain hygiene, safety, and superior taste. This perfect blend of tradition and innovation has helped Kanha Pulses create strong brand equity across global markets. Simply put, our goal is to become a leading food brand in India by delivering high-quality pulses that make everyday meals healthier, tastier, and more enjoyable.
+    </p>
+    </div>
+        <div class="about-img">
+            <div class="about-img-sticky">
+                <img src="images/about-right.jpg" alt="Organic Pulses">
+                <div class="img-caption">
+                <h4>Mr. Amit Bansal</h4>
+             </div>
+         
+        </div>
+</div>
+
+</section>
+
+<script>
+function handleShopNow() {
+    const isLoggedIn = localStorage.getItem("userLoggedIn");
+    if (isLoggedIn === "true") {
+        window.location.href = "home.html";
+    } else {
+        window.location.href = "login.html";
+    }
+}
+
+// Optional: Automatically redirect logged-in users
+window.onload = function() {
+    if (localStorage.getItem("userLoggedIn") === "true") {
+        const shopButton = document.querySelector(".btn-green");
+        if (shopButton) {
+            shopButton.innerText = "Go to Shop";
+        }
+    }
+};
+</script>
+
+</body>
+</html>

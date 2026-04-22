@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Kanha Agro | Recipes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* PAGE */
+body{
+    background:#f6f6f6;
+    font-family:'Segoe UI', sans-serif;
+}
+
+/* TITLE */
+.recipes-title{
+    text-align:center;
+    padding:30px;
+    color:#5d1f1f;
+}
+
+/* SECTION */
+.recipe-section{
+    padding:20px 40px;
+}
+
+.recipe-section h2{
+    color:#5d1f1f;
+    margin-bottom:15px;
+}
+
+/* GRID */
+.video-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.video-card{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 10px 20px rgba(0,0,0,0.12);
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.video-card:hover{
+    transform:translateY(-5px);
+    color:#5d1f1f;
+}
+
+/* PLACEHOLDER STYLE */
+.video-placeholder{
+    height:140px;
+    background:#eee;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:10px;
+    color:#777;
+    font-size:0.9rem;
+}
+
+</style>
+
+</head>
+
+<body>
+    <button class="back-btn" onclick="goBack()">←</button>
+
+<h1 class="recipes-title">🍲 Recipes with Kanha Agro Products</h1>
+
+<!-- PULSES -->
+<section class="recipe-section">
+<h2>🌾 Pulses Recipes</h2>
+
+<div class="video-grid">
+
+<div class="video-card">
+
+<iframe 
+src="https://www.youtube.com/embed/8c_scYUN5uc"
+width="100%" 
+height="200"
+style="border:none; border-radius:10px;"
+allowfullscreen>
+</iframe>
+
+<h3>Dal Tadka (Toor Dal)</h3>
+
+</div>
+
+<div class="video-card">
+
+<iframe 
+src="https://www.youtube.com/embed/pJq7aLN_wC8"
+width="100%" 
+height="200"
+style="border:none; border-radius:10px;"
+allowfullscreen>
+</iframe>
+
+<h3>Masoor Dal Fry</h3>
+
+</div>
+
+<div class="video-card">
+
+<iframe 
+src="https://www.youtube.com/embed/2V2n1UK3LLA"
+width="100%" 
+height="200"
+style="border:none; border-radius:10px;"
+allowfullscreen>
+</iframe>
+
+<h3>Moong Dal Khichdi</h3>
+
+</div>
+
+<div class="video-card">
+
+<iframe 
+src="https://www.youtube.com/embed/Qrdlz8kdsvk"
+width="100%" 
+height="200"
+style="border:none; border-radius:10px;"
+allowfullscreen>
+</iframe>
+
+<h3>Dal Makhni</h3>
+
+</div>
+
+<div class="video-card">
+
+<iframe 
+src="https://www.youtube.com/embed/NnUyvIXmkgc"
+width="100%" 
+height="200"
+style="border:none; border-radius:10px;"
+allowfullscreen>
+</iframe>
+
+<h3>Chana Dal Curry</h3>
+
+</div>
+
+</div>
+</section>
+
+<!-- BEANS -->
+<section class="recipe-section">
+<h2>🫘 Beans Recipes</h2>
+
+<div class="video-grid">
+
+<div class="video-card">
+<div class="video-placeholder">Video Here</div>
+Rajma Masala
+</div>
+
+<div class="video-card">
+<div class="video-placeholder">Video Here</div>
+Chole (Kabuli Chana)
+</div>
+
+<div class="video-card">
+<div class="video-placeholder">Video Here</div>
+Lobia Curry
+</div>
+
+<div class="video-card">
+<div class="video-placeholder">Video Here</div>
+Moth Beans Sabzi
+</div>
+
+</div>
+</section>
+
+<!-- RICE -->
+<section class="recipe-section">
+<h2>🍚 Rice Recipes</h2>
+
+<div class="video-grid">
+
+<div class="video-card">
+<div class="video-placeholder">Video Here</div>
+Jeera Rice
+</div>
+
+<div class="video-card">
+<div class="video-placeholder">Video Here</div>
+Veg Pulao
+</div>
+
+<div class="video-card">
+<div class="video-placeholder">Video Here</div>
+Basmati Fried Rice
+</div>
+
+<div class="video-card">
+<div class="video-placeholder">Video Here</div>
+Khichdi
+</div>
+
+</div>
+</section>
+
+<!-- FUTURE -->
+<section class="recipe-section">
+<h2>🚀 Coming Soon</h2>
+
+<div class="video-grid">
+
+<div class="video-card">
+<div class="video-placeholder">Coming Soon</div>
+More recipes will be added
+</div>
+
+<div class="video-card">
+<div class="video-placeholder">Coming Soon</div>
+Video integration soon 🎥
+</div>
+
+</div>
+</section>
+<script>
+function goBack(){
+    window.location.href = "home.html";
+}
+</script>
+</body>
+</html>

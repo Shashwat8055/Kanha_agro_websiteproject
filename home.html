@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Kanha Agro | Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <button class="back-btn" onclick="goBack()">←</button>
+<!-- NAVBAR -->
+<header class="shop-navbar">
+<div class="logo">Kanha Agro</div>
+
+<input type="text" placeholder="Search pulses, grains..." class="search-box">
+
+<nav>
+<a href="recipes.html"><b>Recipes</b></a>
+</nav>
+
+<div class="nav-actions">
+    <!-- Cart Icon -->
+    <div class="cart-icon" onclick="toggleCart()">
+        🛒
+        <span id="cart-count">0</span>
+    </div>
+
+    <!-- Logout Button -->
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+</header>
+
+<!-- CART PANEL -->
+<div id="cart-panel" class="cart-panel">
+<div class="cart-header">
+<h3>Your Cart</h3>
+<span onclick="toggleCart()" class="close-cart">✖</span>
+</div>
+
+<div id="cart-items"></div>
+
+<p>Total: ₹<span id="cart-total">0</span></p>
+<button class="checkout-btn" onclick="goToCheckout()">Checkout</button>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products">
+    <h3 id="welcome-user" style="text-align:center; margin-bottom:20px;"></h3>
+<h2>All Products 🌾</h2>
+
+<div class="product-grid">
+
+<!-- PULSES -->
+<div class="product-card"><h3>Masur Sabut</h3><p>₹140</p><button onclick="addToCart('Masur Sabut',140)">Add</button></div>
+<div class="product-card"><h3>Masur Mini</h3><p>₹135</p><button onclick="addToCart('Masur Mini',135)">Add</button></div>
+<div class="product-card"><h3>Masar Dal Misri</h3><p>₹150</p><button onclick="addToCart('Masar Dal Misri',150)">Add</button></div>
+<div class="product-card"><h3>Malka Lal</h3><p>₹145</p><button onclick="addToCart('Malka Lal',145)">Add</button></div>
+<div class="product-card"><h3>Kabuli Medium</h3><p>₹160</p><button onclick="addToCart('Kabuli Medium',160)">Add</button></div>
+<div class="product-card"><h3>Kabuli Dollar</h3><p>₹180</p><button onclick="addToCart('Kabuli Dollar',180)">Add</button></div>
+<div class="product-card"><h3>Pindi Chana</h3><p>₹120</p><button onclick="addToCart('Pindi Chana',120)">Add</button></div>
+<div class="product-card"><h3>Kala Chana</h3><p>₹110</p><button onclick="addToCart('Kala Chana',110)">Add</button></div>
+<div class="product-card"><h3>Chana Dal</h3><p>₹130</p><button onclick="addToCart('Chana Dal',130)">Add</button></div>
+<div class="product-card"><h3>Urad Sabut</h3><p>₹150</p><button onclick="addToCart('Urad Sabut',150)">Add</button></div>
+<div class="product-card"><h3>Urad Chilka</h3><p>₹145</p><button onclick="addToCart('Urad Chilka',145)">Add</button></div>
+<div class="product-card"><h3>Urad Dhuli</h3><p>₹155</p><button onclick="addToCart('Urad Dhuli',155)">Add</button></div>
+<div class="product-card"><h3>Moong Sabut</h3><p>₹140</p><button onclick="addToCart('Moong Sabut',140)">Add</button></div>
+<div class="product-card"><h3>Moong Chilka</h3><p>₹150</p><button onclick="addToCart('Moong Chilka',150)">Add</button></div>
+<div class="product-card"><h3>Moong Dhuli</h3><p>₹160</p><button onclick="addToCart('Moong Dhuli',160)">Add</button></div>
+<div class="product-card"><h3>Arhar Dal</h3><p>₹170</p><button onclick="addToCart('Arhar Dal',170)">Add</button></div>
+<div class="product-card"><h3>Arhar Badda</h3><p>₹165</p><button onclick="addToCart('Arhar Badda',165)">Add</button></div>
+
+<!-- BEANS -->
+<div class="product-card"><h3>Rajma Jammu</h3><p>₹200</p><button onclick="addToCart('Rajma Jammu',200)">Add</button></div>
+<div class="product-card"><h3>Rajma Chitra</h3><p>₹190</p><button onclick="addToCart('Rajma Chitra',190)">Add</button></div>
+<div class="product-card"><h3>Lobia Lal</h3><p>₹140</p><button onclick="addToCart('Lobia Lal',140)">Add</button></div>
+<div class="product-card"><h3>Lobia Safed</h3><p>₹135</p><button onclick="addToCart('Lobia Safed',135)">Add</button></div>
+<div class="product-card"><h3>Matar Safed</h3><p>₹120</p><button onclick="addToCart('Matar Safed',120)">Add</button></div>
+<div class="product-card"><h3>Moth</h3><p>₹130</p><button onclick="addToCart('Moth',130)">Add</button></div>
+<div class="product-card"><h3>Mix Dal</h3><p>₹150</p><button onclick="addToCart('Mix Dal',150)">Add</button></div>
+<div class="product-card"><h3>Soyabean</h3><p>₹110</p><button onclick="addToCart('Soyabean',110)">Add</button></div>
+<div class="product-card"><h3>Dal Makhni</h3><p>₹160</p><button onclick="addToCart('Dal Makhni',160)">Add</button></div>
+
+<!-- RICE & OTHERS -->
+<div class="product-card"><h3>Basmati Extra Long</h3><p>₹220</p><button onclick="addToCart('Basmati Extra Long',220)">Add</button></div>
+<div class="product-card"><h3>Basmati Premium</h3><p>₹200</p><button onclick="addToCart('Basmati Premium',200)">Add</button></div>
+<div class="product-card"><h3>Basmati Special</h3><p>₹180</p><button onclick="addToCart('Basmati Special',180)">Add</button></div>
+<div class="product-card"><h3>Basmati Best</h3><p>₹160</p><button onclick="addToCart('Basmati Best',160)">Add</button></div>
+<div class="product-card"><h3>Poha Premium</h3><p>₹90</p><button onclick="addToCart('Poha Premium',90)">Add</button></div>
+<div class="product-card"><h3>Dalia Premium</h3><p>₹80</p><button onclick="addToCart('Dalia Premium',80)">Add</button></div>
+<div class="product-card"><h3>Sooji</h3><p>₹60</p><button onclick="addToCart('Sooji',60)">Add</button></div>
+<div class="product-card"><h3>Maida</h3><p>₹50</p><button onclick="addToCart('Maida',50)">Add</button></div>
+<div class="product-card"><h3>Besan</h3><p>₹80</p><button onclick="addToCart('Besan',80)">Add</button></div>
+
+</div>
+</section>
+
+<!-- TOAST -->
+<div id="toast" class="toast">Added to Cart</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// Redirect to login if not logged in
+if (localStorage.getItem("userLoggedIn") !== "true") {
+    window.location.href = "login.html";
+}
+
+// Display welcome message
+window.addEventListener("DOMContentLoaded", () => {
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (user && user.name) {
+        document.getElementById("welcome-user").innerText =
+            `Welcome, ${user.name}! 🌾`;
+    }
+    updateCart();
+});
+
+// Save cart to localStorage
+function saveCart(){
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+// Logout functionality
+function logout(){
+    localStorage.removeItem("userLoggedIn");
+    window.location.href = "login.html";
+}
+
+// Toast message
+function showToast(msg){
+    let toast=document.getElementById("toast");
+    toast.innerText=msg;
+    toast.style.opacity=1;
+    setTimeout(()=>{ toast.style.opacity=0; },2000);
+}
+
+// Add item to cart
+function addToCart(name,price){
+    let item=cart.find(p=>p.name===name);
+    if(item){ item.qty++; }
+    else{ cart.push({name,price,qty:1}); }
+    updateCart();
+    showToast("Item Added");
+}
+
+// Update cart UI
+function updateCart(){
+    let cartItems=document.getElementById("cart-items");
+    cartItems.innerHTML="";
+    let total=0;
+    let count=0;
+
+    cart.forEach((item,index)=>{
+        total+=item.price*item.qty;
+        count+=item.qty;
+
+        cartItems.innerHTML+=`
+        <div class="cart-item">
+            <div><b>${item.name}</b><br>₹${item.price}</div>
+            <div class="qty-controls">
+                <button onclick="changeQty(${index},-1)">−</button>
+                ${item.qty}
+                <button onclick="changeQty(${index},1)">+</button>
+            </div>
+            <button onclick="removeItem(${index})">❌</button>
+        </div>`;
+    });
+
+    document.getElementById("cart-total").innerText=total;
+    document.getElementById("cart-count").innerText=count;
+    saveCart();
+}
+
+// Change quantity
+function changeQty(index,delta){
+    cart[index].qty+=delta;
+    if(cart[index].qty<=0){ cart.splice(index,1); }
+    updateCart();
+}
+
+// Remove item
+function removeItem(index){
+    cart.splice(index,1);
+    updateCart();
+}
+
+// Toggle cart panel
+function toggleCart(){
+    let panel=document.getElementById("cart-panel");
+    panel.style.right = (panel.style.right==="0px") ? "-400px" : "0px";
+}
+
+function goToCheckout(){
+    if(cart.length === 0){
+        alert("Cart is empty 🛒");
+        return;
+    }
+
+    // store cart for next page
+    localStorage.setItem("checkoutCart", JSON.stringify(cart));
+
+    // redirect
+    window.location.href = "checkout.html";
+}
+
+function goBack(){
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
